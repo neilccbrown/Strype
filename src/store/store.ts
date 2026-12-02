@@ -3169,11 +3169,20 @@ export const settingsStore = defineStore("settings", {
         },
 
         setAppLang(lang: string) {
+            // If the project still has the default name (in the current language), we'll want
+            // to translate it to the new language: the name is initialised before the locale is known.
+            const appStore = useStore();
+            const wasDefaultProjectName = (appStore.projectName == i18n.global.t("defaultProjName"));
+
             // Set the language in the store first
             this.locale = lang;
 
             // Then change the UI via i18n
             i18n.global.locale.value = lang;
+
+            if (wasDefaultProjectName) {
+                appStore.projectName = i18n.global.t("defaultProjName");
+            }
 
             // And also change TigerPython locale -- if Strype locale is not available in TigerPython, we use English instead
             const tpLangs = TPyParser.getLanguages();
