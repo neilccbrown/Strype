@@ -1107,7 +1107,8 @@ export default defineComponent({
                 // We didn't retrieve a locale, but we can check if the browser's locale isn't English
                 // and use it for Strype if we provide that locale
                 const foundLanguange = navigator.language?.toLowerCase();
-                const languageCode = (foundLanguange && foundLanguange.length > 1) ? foundLanguange.substring(0,2) : "en";
+                // Use the primary language subtag (e.g. "de" for "de-CH", "gsw" for "gsw-CH")
+                const languageCode = (foundLanguange && foundLanguange.length > 1) ? foundLanguange.split("-")[0] : "en";
                 if(languageCode != "en" && this.availableLocales.includes(languageCode)) {
                     strypeSessionLocale = languageCode;
                 }
