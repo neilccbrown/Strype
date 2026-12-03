@@ -1,0 +1,19 @@
+{
+  "buttonLabel": {
+    "runOnMicrobit": "Uf em micro:bit usfüere",
+    "sendToMicrobit": "A micro:bit schicke",
+    "addCodeExtract": "&larr; Zum Code zuefüege",
+    "showMore": "Meh aazeige",
+    "showLess": "Weniger aazeige"
+  },
+  "action": {
+    "uploadingToMicrobit": "Upload ufs micro:bit ..."
+  },
+  "commandTabs": {
+    "1": "micro:bit-Funktione"
+  },
+  "messageBannerMessage": {
+    "uploadSuccessMicrobit": "Upload ufs micro:bit fertig.",
+    "uploadFailureMicrobit": "Upload ufs micro:bit abbroche. Fehler: \"{errorMsg}\""
+  }
+}

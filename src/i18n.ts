@@ -2,17 +2,17 @@ import { merge } from "lodash";
 import {createI18n, LocaleMessages, VueMessageType} from "vue-i18n";
 
 function loadLocaleMessages (): LocaleMessages<VueMessageType> {
-    // Strype locale files are store in locale folders (2 letter coded name, e.g. "en")
+    // Strype locale files are store in locale folders (2 or 3 letter coded name, e.g. "en" or "gsw")
     // that are living in ./localisation. A locale folder may contain more than 1 file
     // as we split the json files for easier work on the translations.
-    const locales = import.meta.glob("./localisation/[A-Za-z][A-Za-z]/[A-Za-z][A-Za-z]_*.json", {eager: true});
+    const locales = import.meta.glob("./localisation/[A-Za-z][A-Za-z]*/[A-Za-z][A-Za-z]*_*.json", {eager: true});
     const messages: LocaleMessages<VueMessageType> = {};
     // We restrict the regex here against the file naming we mentioned above.
     // Since our locale files are split, we need to "combine" the json KPV in one, 
     // which can be achieved by appending the found KVP for a same locale
     // (see https://stackoverflow.com/questions/60628853/how-to-use-multiple-files-per-language-with-vue-i18n-in-vue)        
     Object.keys(locales).forEach((key: string) => {
-        const matched = key.match(/localisation\/[A-Za-z]{2}\/([A-Za-z]{2})_/i);
+        const matched = key.match(/localisation\/[A-Za-z]{2,3}\/([A-Za-z]{2,3})_/i);
         if (matched && matched.length > 1) {
             const locale = matched[1];
             // Vite returns modules as { default: {...} }
