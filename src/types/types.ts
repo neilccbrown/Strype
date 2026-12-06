@@ -1373,7 +1373,7 @@ export interface SuggestedCloudSaveLocation {
 }
 
 export interface Locale {
-    code: string, // a 2 letter code idenitifying the locale (e.g.: "en")
+    code: string, // a 2 or 3 letter code idenitifying the locale (e.g.: "en")
     name: string, // the user-friendly locale's name (e.g.: "English")
 }
 
