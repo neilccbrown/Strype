@@ -235,11 +235,11 @@ async function loadOnly() : Promise<PyodideInterface> {
     debugToMain("loadOnly: starting to load Pyodide");
     // The version segment here is deliberate, not incidental: it's what lets the deployed server
     // mark this whole directory as cacheable forever (see scripts/download-pyodide-libs.cjs, which
-    // downloads into the matching public/pyodide/<version>/ folder, and the server config
+    // downloads into the matching public/pyodide/<version>-strype<N>/ folder, and the server config
     // documented in APACHE_CONFIG.md). A stable, unversioned path would mean either never caching
     // this multi-megabyte payload, or risking a browser never picking up a future Pyodide upgrade
     // because the URL never changed:
-    const pyodide = await loadPyodideAndPackage({url: `${import.meta.env.BASE_URL}pysrc.zip`, format: "zip"}, () => loadPyodide({indexURL: `${import.meta.env.BASE_URL}pyodide/${__PYODIDE_VERSION__}/`}));
+    const pyodide = await loadPyodideAndPackage({url: `${import.meta.env.BASE_URL}pysrc.zip`, format: "zip"}, () => loadPyodide({indexURL: `${import.meta.env.BASE_URL}pyodide/${__PYODIDE_DIR__}/`}));
     debugToMain("loadOnly: Pyodide and pysrc.zip loaded");
     
     // Register our strype.graphics etc modules with Pyodide by pointing it to the Javascript:

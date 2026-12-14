@@ -11,20 +11,9 @@ import fs from "fs";
 import { zipDir } from "./scripts/zip-dir.js";
 import checker from 'vite-plugin-checker';
 import {randomUUID} from "node:crypto";
-
-// Reads the exact resolved Pyodide version from package-lock.json -- must match the same lookup
-// in scripts/download-pyodide-libs.cjs, which uses this same version as the folder name under
-// public/pyodide/ (see the comment on indexURL in python-execution.ts for why: the folder needs a
-// version segment so it's safe to cache indefinitely, and the two need to agree on that segment or
-// the runtime will fetch a URL that was never downloaded there):
-function getPyodideVersion() {
-    const lock = JSON.parse(fs.readFileSync(path.resolve(__dirname, "package-lock.json"), "utf-8"));
-    const version = lock.packages?.["node_modules/pyodide"]?.version ?? lock.dependencies?.pyodide?.version;
-    if (!version) {
-        throw new Error("Could not find pyodide version in package-lock.json");
-    }
-    return version;
-}
+// The folder under public/pyodide/ comes from the download script, so the two always agree (see the
+// comment on indexURL in python-execution.ts for why it includes a version):
+import {getPyodideDirName} from "./scripts/download-pyodide-libs.cjs";
 
 // The Pyodide runtime files are only requested by the Python worker, which isn't created until the
 // main bundle has downloaded and run -- so on a slow connection the two downloads happen one after
@@ -41,10 +30,10 @@ function preloadPyodidePlugin() {
             base = config.base;
         },
         transformIndexHtml() {
-            const version = getPyodideVersion();
+            const dirName = getPyodideDirName();
             return files.map((file) => ({
                 tag: "link",
-                attrs: {rel: "preload", as: "fetch", crossorigin: "anonymous", href: `${base}pyodide/${version}/${file}`},
+                attrs: {rel: "preload", as: "fetch", crossorigin: "anonymous", href: `${base}pyodide/${dirName}/${file}`},
                 injectTo: "head",
             }));
         },
@@ -215,7 +204,7 @@ export default defineConfig(({mode}) => {
         define: {
             __BUILD_DATE_TICKS__: Date.now(),
             __BUILD_GIT_HASH__: JSON.stringify(gitHash),
-            __PYODIDE_VERSION__: JSON.stringify(getPyodideVersion()),
+            __PYODIDE_DIR__: JSON.stringify(getPyodideDirName()),
         },
 
         resolve: {
